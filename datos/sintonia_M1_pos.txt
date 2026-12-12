@@ -1,0 +1,12 @@
+M1 llave - fase (cascada)
+Ziegler-Nichols: Kcr = 38.63, wcr = 38.47 rad/s, Pcr = 0.1633 s
+Astrom-Hagglund: d = 30, a = 0.7644, Pcr = 0.1069 s, Kcr = 4d/(pi a) = 49.97
+Lugar de las raices: Los polos dominantes no cruzan la linea de zeta.
+Ziegler-Nichols          P    Kp=    19.32 Ki=        0 Kd=        0  F=    15.13  OS=  9.8%  Ts=0.070  ess= 0.0498  sat=  0%
+Ziegler-Nichols          PI   Kp=    17.38 Ki=    127.7 Kd=        0  F=    509.7  OS= 33.5%  Ts=0.250  ess= 0.0464  sat=  0%
+Ziegler-Nichols          PD   Kp=    23.18 Ki=        0 Kd=   0.4733  F=    17.74  OS= 11.6%  Ts=0.090  ess= 0.0477  sat=  0%
+Ziegler-Nichols          PID  Kp=    23.18 Ki=    283.8 Kd=   0.4733  F=    663.5  OS= 33.5%  Ts=0.220  ess= 0.0481  sat=  0%
+Astrom-Hagglund (rele)   P    Kp=    24.98 Ki=        0 Kd=        0  F=    14.51  OS= 10.1%  Ts=0.060  ess= 0.0456  sat=  0%
+Astrom-Hagglund (rele)   PI   Kp=    22.49 Ki=    252.4 Kd=        0  F=     1081  OS= 44.5%  Ts=0.140  ess= 0.0457  sat=  0%
+Astrom-Hagglund (rele)   PD   Kp=    29.98 Ki=        0 Kd=   0.4007  F=    15.96  OS= 11.7%  Ts=0.060  ess= 0.0465  sat=  0%
+Astrom-Hagglund (rele)   PID  Kp=    29.98 Ki=    560.8 Kd=   0.4007  F=     1286  OS= 45.6%  Ts=0.140  ess= 0.0557  sat=  0%

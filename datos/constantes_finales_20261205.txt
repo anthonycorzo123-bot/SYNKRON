@@ -1,0 +1,88 @@
+CONSTANTES FINALES - TB6612 a 12 V, firmware sincronizacion_pcb v0.7 (2026-12-05)
+
+Medidas
+  Encoders: M1 44,2 c/v | M3 44,2 c/v | disco 91,8 c/v (relacion 0,481) | M2 2464 c/v salida
+  M2: 21,7 mm/rad (0,0552 mm/cuenta) | carrera fisica 60 mm | carrera util 49,34 mm
+  Signos (flash): M1 1/-1  M2 -1/1  M3 -1/1
+
+Modelos (1er orden con retardo; w en rad/s del eje con encoder)
+  M1 llave      K 4,28 /duty   tau 0,16 s   theta 0,02 s   zona muerta ~8     FF 1091 D - 33
+  M2 cremallera K 0,066 /duty  tau 0,07 s   theta 0,015 s  zona muerta 36/50  FF 17,2 D - 2,9 (salida) = 362 D - 52 mm/s ida
+  M3 disco      K 0,95 /duty   tau 0,15 s   theta 0,03 s   zona muerta 33/45  FF 242 D - 37
+  Fisicos (plantas_motores.m): M1 R 12,785 K 0,00975 J 1,342e-6 B 9,48e-7 Tf 2,80e-4
+                               M2 R 5,363  K 0,01232 J 1,722e-6 B 3,74e-7 Tf 4,65e-3 (motor, 56:1, carro incluido)
+                               M3 R 5,063  K 0,00748 J 1,102e-5 B 6,24e-5 Tf 2,71e-3
+
+Ganancias (firmware, por defecto en control.h y guardadas con G)
+  Lazo 1 M1 velocidad  PI  0,8 / 2
+  Lazo 4 M1 fase       PI  16 / 20
+  Lazo 2 M2 posicion   PID 1700 / 1000 / 100   (rad de salida)
+  Lazo 3 M3 velocidad  PI  5,888 / 10,32
+  Lazo 5 M3 fase       PI  5 / 3 (sin cambio)
+  Insercion 30 mm/s, TAU_EF 150 ms, abortar solo con la llave fuera del disco
+
+Velocidades maximas
+  Lazo abierto: M1 +-1050 rad/s | M3 +210 / -190 rad/s | M2 178 mm/s probado (duty 160), ~310 extrapolado
+  Controlada (encaje completo, u3 sin saturar): M3 -160 rad/s motor = 77 rad/s disco; llave ~77 rad/s
+  Encaje con M3 saturado: hasta -190 rad/s (u3 saturado 61 %)
+  M1: resonancia del soporte ~300 y ~515 rad/s (sentido negativo); limite practico < 300 rad/s
+  M2 (insercion completa con M3 a -50 rad/s): 30, 45 y 60 mm/s sin saturar u2 (error de seguimiento <= 2,2 mm)
+      -> VELOCIDAD MAXIMA CONTROLADA DE M2: 60 mm/s (ida de 0 a 48 mm en 0,8 s)
+      80 mm/s con p48: se pasa >2,3 mm al frenar y corta en 50,34 mm
+      80 mm/s con p47: completa, pero u2 satura 1,2 %, error 3,9 mm, fase 9 gr rms (36,8 max) y al volver queda en -2,2 mm (golpe contra el tope)
+      100 mm/s: no se probo (la prueba arranco con el carro en -2,2 mm y el firmware la corto)
+
+Punto de operacion mas rapido controlado (firmware v0.8): M3 -160 rad/s (disco 77 rad/s) + insercion 60 mm/s
+  -> encaje completo al 1er intento en 5,6 s, fase 6,8 gr rms (19,5 max), M2 sin saturar (error 2,3 mm)
+  M3 -190 + 60 mm/s: completa pero M3 saturado 51 %, M2 error 6,3 mm, fase 37 gr max (no controlado)
+
+### Hasta dónde encaja (v0.8)
+
+| M3 (motor) | Inserción | Resultado | Fase rms / máx | M3 saturado | M2: error / saturado |
+|---|---|---|---|---|---|
+| −220 (llega a −216, el máximo físico) | 60 mm/s, p48 | completa | 7,5° / 22,8° | 100 % | — |
+| −220 | 80 mm/s, p47 | completa | 7,3° / 19,8° | 100 % | 4,6 mm / 4,6 % |
+| −220 | 100 mm/s, p47 | **falla**: al frenar el carro se pasa de 50,34 mm y corta (queda en ~54 mm, detrás del disco) | 6,3° / 16,5° | 100 % | 4,5 mm / 16 % |
+
+- **M3 no limita el encaje:** a su velocidad máxima física (−216 rad/s de motor, ~104 rad/s de disco) todavía encaja, aunque en lazo abierto.
+- **El límite lo pone M2:** a 100 mm/s no alcanza a frenar antes del corte de carrera. El último encaje completo fue a **80 mm/s con p47** y M3 al máximo.
+- Para pasar de ahí haría falta un perfil de frenado (trapezoidal) en la rampa de M2.
+
+### Inserción con perfil trapezoidal (v0.9, M3 −50 rad/s, p48)
+
+| `B` (mm/s²) | `V` (mm/s) | Resultado | Velocidad real | Error de seguimiento | u2 saturado | Carro máx | Fase rms | Ida |
+|---|---|---|---|---|---|---|---|---|
+| 600 | 60 | completa | 61 | 3,1 mm | 0 % | 48,6 mm | 5,9° | 1,40 s |
+| 600 | 80 | completa | 81 | 3,5 | 0 % | 48,7 | 5,5° | 1,16 s |
+| 600 | 100 | completa | 100 | 3,3 | 0 % | 47,8 | 5,5° | 0,61 s |
+| 600 | 130 | completa | 130 | 3,5 | 0 % | 48,2 | 5,3° | 0,54 s |
+| 600 | 160 | completa | 158 | 3,8 | 0,5 % | 49,0 | 5,2° | 0,58 s |
+| 600 | 200 | completa | 150 (lo limita `B`) | 3,2 | 1,9 % | 49,5 | 5,2° | 0,58 s |
+| 1200 | 200 | completa | 214 | 4,0 | 5,7 % | 48,4 | 5,4° | 0,37 s |
+| 1200 | 250 | completa | 231 | 3,6 | 8,3 % | 48,0 | 4,9° | 0,37 s |
+| 2000 | 300 | **falla**: M2 no sigue (74 % saturado, 17,7 mm de error), se pasa y choca contra el tope físico (61,5 mm) | 231 | 17,7 | 74 % | 61,5 | 6,7° | — |
+
+- **Máxima controlada de M2 con v0.9: 130 mm/s con `B600`** (sin saturar, ida en 0,54 s). Hasta 160 mm/s la saturación es mínima (0,5 %).
+- **Máxima con la que todavía encaja: ~230 mm/s reales** (`V250 B1200`, ida en 0,37 s), con u2 saturado 8 %.
+- M2 no puede pasar de ~230 mm/s con carga: es su velocidad máxima física a 12 V con el carro.
+- Por defecto queda `V60 B600`. Para más rapidez: `V130 B600`.
+
+### Límite de encaje por estrategia (v0.9, p48) con repeticiones
+
+Protocolo: si la llave se queda quieta, se alinea a mano, a los ~12 s se toma esa posición como nuevo cero (`a` … `a`), se retrae el carro y se hace `h`.
+
+| Estrategia | Configuración límite confiable | Repeticiones | Fase rms / máx | M2 | Duración |
+|---|---|---|---|---|---|
+| a maestro-esclavo | disco −220 (máximo físico, ~105 rad/s de disco), **V160 B600** | **4 de 4** | 4,7–5,9° / 13–20° | error 2,4 mm, 0 % saturado, máx 49,7 mm | 4,7 s |
+| b maestro virtual | disco **−190**, **V160 B600** | **4 de 4** | 4,8–6,1° / 15–25° | error 3,9–4,3 mm, 0 % | 4,5 s |
+| d encuentro planificado | disco −220, **V160 B900** | **4 de 4** | 5,4–5,8° / 18–22° | error 2,6 mm, 0 % | 6,0 s |
+
+Por encima del límite:
+- a: V160 B900 encajó 2 de 3; la 3.ª, al volver, la cremallera saltó dientes contra el tope (el encoder quedó en 4,8 mm con el carro en 0). V200 B900: M2 satura 84 %, el disco cae a −174 rad/s (la fuente no da para los dos) y no completa.
+- b: a −220 el disco no alcanza al maestro virtual (llega a −196) y nunca alinea.
+- d: V200 B900 encajó 1 de 2 (la otra se pasó del corte de 50,34 mm); V250 B1200 se pasa del corte.
+
+Observaciones:
+- Con a, el carro llega a 49,7 mm: queda solo 0,6 mm hasta el corte de 50,34 mm.
+- Con M2 saturado contra el tope y menos de 5 mm de error, la protección "M2 saturado sin avanzar" no actúa (umbral de 5 mm): M2 estuvo 20 s a −255 contra el tope. Hay que bajar ese umbral o agregar una detección por velocidad.
+- Cuando M2 y M3 piden mucha corriente a la vez, la velocidad del disco cae (−174 rad/s): la fuente limita.

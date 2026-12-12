@@ -1,0 +1,25 @@
+fecha,hora,prueba,estrategia,w3_rad_s,resultado,rms_grados,max_grados
+2026-11-29,09:49:52,5,a,-50,insercion completa (sim),4.7,11.0
+2026-11-29,09:50:12,5,a,-50,insercion completa (sim),4.7,11.9
+2026-11-29,09:50:40,5,d,-50,insercion completa (sim),4.8,12.6
+2026-11-29,10:22:18,5,d,-50,insercion completa (sim),4.6,12.3
+2026-11-29,10:22:48,5,c,-50,insercion completa (sim),4.8,11.6
+2026-11-29,10:23:20,5,b,-50,no se alineo en 20 s (sim),213.1,782.7
+2026-11-29,10:23:30,5,b,-50,insercion completa (sim),4.8,13.9
+2026-11-29,10:23:45,5,b,-50,insercion completa (sim),20.4,79.7
+2026-11-29,10:24:05,1,-,-,fin (sim),,
+2026-11-29,11:50:03,5,a,-50,insercion completa (sim),4.9,11.6
+2026-11-29,11:50:15,5,a,-50,insercion completa (sim),4.8,11.9
+2026-11-29,11:50:43,5,a,-50,insercion completa (sim),4.7,11.6
+2026-11-29,11:51:17,5,b,-50,insercion completa (sim),4.6,12.3
+2026-11-29,11:51:25,5,b,-50,insercion completa (sim),4.7,12.9
+2026-11-29,11:51:36,5,b,-50,insercion completa (sim),4.6,12.3
+2026-11-29,11:51:44,5,b,-50,insercion completa (sim),4.6,10.6
+2026-11-29,11:51:53,5,b,-50,insercion completa (sim),4.6,11.9
+2026-11-29,20:59:14,5,a,-50,insercion completa (sim),4.9,13.3
+2026-12-01,19:00:38,5,a,-50,no se alineo en 20 s,397.5,806.9
+2026-12-01,19:33:40,5,a,-50,no se alineo en 20 s,401.1,862.2
+2026-12-01,19:34:53,5,a,-50,no se alineo en 20 s,450.4,880.8
+2026-12-01,19:35:25,5,a,-50,no se alineo en 20 s,458.2,940.4
+2026-12-01,19:42:25,2,-,-,fin,,
+2026-12-01,19:45:56,5,a,-50,no se alineo en 20 s,636.1,3768.1

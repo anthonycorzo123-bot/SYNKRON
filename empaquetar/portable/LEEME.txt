@@ -1,0 +1,23 @@
+HMI SINCRONIZACION LLAVE-DISCO - VERSION PORTABLE
+=================================================
+
+1. Descomprimir el .zip en una carpeta fija (por ejemplo Documentos\HMI_Sincronizacion).
+   No ejecutar desde dentro del .zip.
+2. Doble clic en instalar_y_abrir.bat
+   - La primera vez instala Python 3.12 (si no esta) y las librerias. Necesita internet
+     y tarda unos minutos.
+   - Crea un acceso directo "HMI Sincronizacion" en el escritorio.
+3. Las siguientes veces abre la HMI directamente (sin internet).
+
+Si Windows muestra "Windows protegio su PC" al abrir el .bat:
+  Mas informacion > Ejecutar de todas formas.
+Si no instala Python solo: instalar Python 3.12 desde la Microsoft Store y repetir el paso 2.
+
+Conexion con la ESP32
+- La placa usa el chip USB CH340. Si no aparece un puerto COM, instalar el driver
+  CH341SER desde la pagina oficial de WCH.
+- En la HMI: elegir el COM, conectar (921600 baudios) y rearmar con k.
+- Sin placa se puede usar el modo Simulador.
+
+Datos: se guardan en la carpeta datos\hmi dentro de esta carpeta.
+Reinstalar librerias: borrar la carpeta .venv y ejecutar de nuevo el .bat.

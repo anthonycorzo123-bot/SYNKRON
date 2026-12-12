@@ -1,0 +1,17 @@
+M1 llave - fase (cascada)
+Ziegler-Nichols: Kcr = 47.82, wcr = 59.85 rad/s, Pcr = 0.105 s
+Astrom-Hagglund: d = 30, a = 1.067, Pcr = 0.134 s, Kcr = 4d/(pi a) = 35.78
+Lugar de las raices: zeta = 0.690, K(P) = 22.61, polo dominante -36.11+38.03i, s_d = -72.23+76.06i, a(PID) = 80.6
+  modelo: modelo reducido de 2o orden (balred) de la planta del lazo externo. PI: PI ideal: cero en |sigma|/10, K por magnitud en el polo dominante (s_d no alcanzable)
+Ziegler-Nichols          P    Kp=    23.91 Ki=        0 Kd=        0  F=    23.61  OS= 10.3%  Ts=0.070  ess= 0.0542  sat=  5%
+Ziegler-Nichols          PI   Kp=    21.52 Ki=      246 Kd=        0  F=    828.9  OS= 37.3%  Ts=0.190  ess= 0.0572  sat=  5%
+Ziegler-Nichols          PD   Kp=    28.69 Ki=        0 Kd=   0.3765  F=    50.85  OS= 12.4%  Ts=0.890  ess= 0.0875  sat= 11%
+Ziegler-Nichols          PID  Kp=    28.69 Ki=    546.6 Kd=   0.3765  F=     3336  OS= 58.1%  Ts=0.950  ess= 0.0845  sat= 13%
+Astrom-Hagglund (rele)   P    Kp=    17.89 Ki=        0 Kd=        0  F=    21.12  OS=  9.8%  Ts=0.100  ess= 0.0516  sat=  4%
+Astrom-Hagglund (rele)   PI   Kp=     16.1 Ki=    144.2 Kd=        0  F=    700.7  OS= 33.5%  Ts=0.300  ess= 0.0835  sat=  3%
+Astrom-Hagglund (rele)   PD   Kp=    21.47 Ki=        0 Kd=   0.3596  F=    35.06  OS= 13.9%  Ts=0.420  ess= 0.0691  sat=  7%
+Astrom-Hagglund (rele)   PID  Kp=    21.47 Ki=    320.5 Kd=   0.3596  F=     1322  OS= 48.3%  Ts=0.920  ess= 0.0846  sat=  9%
+Lugar de las raices      P    Kp=    22.61 Ki=        0 Kd=        0  F=    32.89  OS= 11.9%  Ts=0.170  ess= 0.0684  sat=  4%
+Lugar de las raices      PI   Kp=     23.7 Ki=    85.59 Kd=        0  F=    205.5  OS= 26.3%  Ts=0.250  ess= 0.0786  sat=  5%
+Lugar de las raices      PD   Kp=    32.28 Ki=        0 Kd=   0.1993  F=    42.43  OS= 11.6%  Ts=1.140  ess= 0.0659  sat= 11%
+Lugar de las raices      PID  Kp=    64.53 Ki=     2456 Kd=   0.4226  F=    1e+06  OS=  0.0%  Ts=0.000  ess=      0  sat=  0%

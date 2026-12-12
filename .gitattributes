@@ -1,0 +1,13 @@
+* text=auto
+
+*.bat  text eol=crlf
+*.iss  text eol=crlf
+
+*.f3d  binary
+*.step binary
+*.stl  binary
+*.slx  binary
+*.mat  binary
+*.pdf  binary
+*.png  binary
+*.ico  binary

@@ -1,0 +1,25 @@
+Identificacion M2 cremallera (con carro y llave) - TB6612 a 12 V, rampa de salida 50 ms - 2026-12-04
+Datos: ident_M2_pasadas_20261204.csv (i2,3,D desde un extremo hasta el corte de carrera), M2_ida_vuelta_20261204.csv (topes fisicos, telemetria)
+Velocidad w en rad/s del eje de SALIDA (CPR 2464). Escala medida 21.7 mm/rad (0.0552 mm/cuenta); config.h tiene 24.
+Carrera fisica entre topes: 60 mm (~1090 cuentas). El encoder no pierde cuentas con el motor (vuelve a -1 c).
+
+Pasadas (ajuste 1er orden con retardo desde reposo):
+   D    w_inf   K=w/D    tau    theta  v max
+  +60   1.68   0.0279   0.39    -      39 mm/s   (arranque lento, fuera de la zona lineal)
+  -70  -0.94   0.0134    -     1.41    24 mm/s   (pegado ~1.4 s cerca de 10-11 mm)
+  +90   3.40   0.0378   0.074  0.009   78 mm/s
+  -90  -2.71   0.0302   0.037  0.016   63 mm/s
+ +120   5.45   0.0454   0.069  0.016  122 mm/s
+ -120  -4.83   0.0402   0.050  0.018  111 mm/s
+ +160   8.23   0.0514   0.078  0.017  178 mm/s
+  -90  -2.82   0.0314   0.032  0.025   69 mm/s
+
+Curva estatica:
+ ida    w = 0.0659 u - 2.40 rad/s  (zona muerta 36)  -> v = 362 D - 52 mm/s
+ vuelta w = 0.0688 u - 3.43 rad/s  (zona muerta 50)  -> v = 381 D - 74 mm/s
+ Planta para el lazo de posicion: G(s) = 0.066 e^(-0.015 s) / (s (0.07 s + 1))  [rad de salida / duty]
+Extrapolado a 255: ~14 rad/s = ~310 mm/s (no medido).
+
+Sobrepaso al cortar por limite (frenado del firmware): +60 0.8 mm | +90 2.8 | +120 5.4 | +160 9.0 mm ; -90 1.4 | -120 3.0 mm (llego al tope de 0).
+Limite seguro sin control: ida hasta duty 160 (~180 mm/s), vuelta hasta duty 90-120.
+Punto duro: de regreso se pega cerca de 10-11 mm (X_LLAVE_ENTRA = 11.42 mm): revisar roce llave-disco.

@@ -1,0 +1,19 @@
+Identificacion M1 llave - TB6612 a 12 V, rampa de salida 50 ms - 2026-12-05
+Datos: ident_M1_escalones_20261205.csv (i1,1.5,0,100,200,255,0,-100,-200,-255,0) e ident_M1_rampa_20261205.csv (j1,20,255)
+w en rad/s del eje con encoder (44.2 c/v). Carga montada durante la prueba: POR CONFIRMAR (1050 rad/s parece motor sin carga).
+
+Escalones (1er orden con retardo; theta incluye la rampa de 50 ms y la ventana de 20 ms):
+ u 0->100      K 4.04  tau 0.160  theta 0.031
+ u 100->200    K 4.05  tau 0.211  theta 0.038
+ u 200->255    K 4.30  tau 0.169  theta 0.035
+ u 255->0      frenado tau 0.114
+ u 0->-100     K 4.06  tau 0.230
+ u -100->-200  K 4.20  tau 0.250  theta 0.022
+ u -200->-255  K 4.13  tau 0.158  theta 0.032
+Regimen: +100 404 | +200 812 | +255 1051 | -100 -404 | -200 -827 | -255 -1056 rad/s
+
+Curva estatica (rampa, lado positivo): w = 4.122 u - 29.9 -> FF a 1051, b 29.9, zona muerta ~7, arranque u~12
+Lado negativo de la rampa INVALIDO: w se clava en ~-310 rad/s para u de -102 a -255 (en escalones dio -1056).
+ Probable canal B del encoder intermitente (R2 / pin 35 con mal contacto, medido ~3 MOhm entre J7.6 y GPIO35).
+Velocidad maxima lazo abierto: +-1050 rad/s.
+Antes (DRV8833 5 V): K 1.70, tau 0.24 s, FF 366 D - 52.

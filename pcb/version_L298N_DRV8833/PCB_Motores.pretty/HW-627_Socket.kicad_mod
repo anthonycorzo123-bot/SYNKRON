@@ -1,0 +1,148 @@
+(footprint "HW-627_Socket"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Modulo HW-627 DRV8833 en 2 headers hembra 1x6, filas a 15.24 mm (verificar con calibrador)")
+  (tags "DRV8833 HW-627 socket")
+
+  (property "Reference" "REF**" (at 7.62 5.08 0)
+    (layer "F.SilkS")
+    (uuid "3a1986da-d9d1-49b9-9d66-80c19eb821df")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "HW-627_Socket" (at 7.62 7.62 0)
+    (layer "F.Fab")
+    (uuid "c547f14f-94b1-4aa9-941d-30b5a7537fcf")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "be78dae5-5d88-45ee-82e7-7753963d96da")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.85 -2.05)
+    (end 17.09 14.75)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "40375a62-5ff3-4cc9-b3b2-699571cb6d44")
+  )
+
+  (fp_rect
+    (start -1.7 -1.9)
+    (end 16.94 14.6)
+    (stroke (width 0.12) (type default))
+    (fill none)
+    (layer "F.SilkS")
+    (uuid "3ed5f472-b600-49df-87a7-34686ea05ed0")
+  )
+
+  (fp_rect
+    (start -1.6 -1.8)
+    (end 16.84 14.5)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "6ec5be71-826f-41c4-8dd4-a21581de49e8")
+  )
+
+  (pad "1" thru_hole rect
+    (at 0 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "26eb5358-3d50-48b5-9c93-724c5b66bafd")
+  )
+
+  (pad "2" thru_hole circle
+    (at 0 2.54)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "4cea0628-eecb-4487-bd9b-66d4eb807abf")
+  )
+
+  (pad "3" thru_hole circle
+    (at 0 5.08)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "07198126-bb0d-498d-83e9-bdea02b071fe")
+  )
+
+  (pad "4" thru_hole circle
+    (at 0 7.62)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "a3a82a6a-52d8-4167-adea-77fce4b0a668")
+  )
+
+  (pad "5" thru_hole circle
+    (at 0 10.16)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "c1ac8b16-9561-4b00-913e-c2944f5ce100")
+  )
+
+  (pad "6" thru_hole circle
+    (at 0 12.7)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "5a713e34-47a9-42bc-8a18-ea56c8f7275b")
+  )
+
+  (pad "7" thru_hole circle
+    (at 15.24 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "666a9fe7-09be-4d0d-b08a-23a43068d8da")
+  )
+
+  (pad "8" thru_hole circle
+    (at 15.24 2.54)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "391a35f1-cef2-4613-b2f8-b9a5998eb982")
+  )
+
+  (pad "9" thru_hole circle
+    (at 15.24 5.08)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "6e06cc6c-f4d8-4518-ba95-e2679ead6900")
+  )
+
+  (pad "10" thru_hole circle
+    (at 15.24 7.62)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "e65dab4b-8f80-4ab1-b616-62c70cf35bb7")
+  )
+
+  (pad "11" thru_hole circle
+    (at 15.24 10.16)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "c4ae082d-2fdc-4832-80c7-1df8eb25eda1")
+  )
+
+  (pad "12" thru_hole circle
+    (at 15.24 12.7)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "2912530f-5c33-4cfb-b1ef-33359afad99a")
+  )
+
+)

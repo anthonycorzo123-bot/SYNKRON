@@ -1,0 +1,103 @@
+GUIA DE COMANDOS POR PUERTO SERIAL
+Proyecto: sincronizacion llave-disco con insercion automatica
+Firmware: sincronizacion_pcb v0.10 (ESP32 + 2x TB6612FNG)
+=====================================================================
+
+CONEXION
+- Velocidad: 921600 baudios. Final de linea: "Nueva linea" (\n).
+- Desde la HMI: pestana Consola (la HMI ya envia la mayoria con botones).
+- Desde el Monitor Serie de Arduino: elegir 921600 y "Nueva linea".
+- Desde MATLAB: esp('baud', 921600) y luego esp('comando'). Antes de usar
+  la HMI cerrar el puerto con esp('cerrar').
+- Un puerto COM solo lo puede usar un programa a la vez.
+
+ESTADOS DEL SISTEMA
+- DESARMADO: al encender. Nada se mueve hasta enviar k.
+- LISTO:     se pueden correr pruebas.
+- PARO:      se presiono el hongo (o fallo el watchdog). Soltar el hongo y k.
+
+---------------------------------------------------------------------
+SECUENCIA BASICA PARA UNA DEMOSTRACION
+---------------------------------------------------------------------
+  k        Rearme (con el hongo suelto). Debe responder REARMADO / LISTO.
+  h        Cero del carro (M2). ANTES: carro retraido contra el tope.
+  a        Alinear, paso 1: suelta llave y disco.
+           -> girar la llave a mano hasta quedar paralela a la ranura.
+  a        Alinear, paso 2: toma esa posicion como cero.
+  ma       Estrategia a (maestro-esclavo). Otras: mb, mc, md.
+  w-50     Velocidad del disco: -50 rad/s de motor = 24 rad/s de disco.
+  V60      Velocidad de insercion del carro: 60 mm/s.
+  e        Sincronizacion CON insercion (la llave atraviesa el disco y vuelve).
+  x        Parada inmediata (si hace falta).
+
+---------------------------------------------------------------------
+TODOS LOS COMANDOS
+---------------------------------------------------------------------
+SEGURIDAD Y ESTADO
+  ?             Ayuda y estado completo (sistema, signos, ganancias, FF).
+  k             Rearme. Verifica que el paro este suelto.
+  x             Parada con freno; borra integradores y envia lo grabado.
+
+PREPARACION
+  h             Pone M2 en 0 mm (carro retraido). Obligatorio antes de e y 2.
+  a ... a       Alinear la llave con la ranura a mano (dos veces a).
+
+SINCRONIZACION
+  m<a|b|c|d>    Estrategia:
+                  a = maestro-esclavo (la mas robusta)
+                  b = maestro virtual (la llave no se perturba; el disco se realinea)
+                  c = sentidos contrarios (fallo en la placa por hardware de M1)
+                  d = encuentro planificado al vuelo
+  w<rad/s>      Velocidad de M3 (motor, con signo). Por defecto -50.
+                Disco = -0,48 x M3. Maximo controlado: -160 (disco 77 rad/s).
+  p<mm>         Profundidad de insercion (0 a 49,34). Por defecto 48.
+  V<mm/s>       Velocidad del carro al insertar. Por defecto 60 (seguro: 60-130).
+  B<mm/s2>      Aceleracion/frenado del carro. Por defecto 600.
+  A<rad/s2>     Aceleracion maxima de la llave (estrategias c y d). Por defecto 150.
+  e             Sincronizacion con insercion (exige h). Hasta 25 s.
+  s             Sincronizacion sin insercion, 8 s.
+  l<seg>        Sincronizacion larga sin insercion (5 a 600 s; por defecto 60).
+  P<duty>,<ms>  Perturbacion: frena el disco (solo durante s, l o e).
+                Ejemplo: P120,300  (ideal para mostrar la estrategia b).
+
+PRUEBAS DE LOS LAZOS
+  1             M1 velocidad: 150 rad/s y luego 80 (3,3 s).
+  2             M2 posicion: 6 mm y luego 2 mm (exige h).
+  3             M3 velocidad: 55 rad/s y luego 35.
+  4             Cascada de M1: disco virtual a 48 rad/s y salto de 60 grados.
+
+MOTORES Y DIAGNOSTICO
+  t<m>          Prueba de sentido del motor m (1, 2 o 3).
+  z<m>          Invierte el signo del encoder del motor m (se guarda).
+  y<m>          Invierte la salida del motor m (se guarda).
+  o<m>,<duty>   Lazo abierto con duty fijo (-255 a 255). Parar con x.
+  n<m> / n<m>,N Conteo de cuentas por vuelta girando a mano N vueltas.
+  u<ms>         Tiempo de la rampa de duty (0 a 2000; por defecto 50).
+  v             Monitor de cuentas cada 250 ms (enciende/apaga).
+  T1 / T0       Enciende / apaga la telemetria para la HMI (cada 50 ms).
+
+SINTONIA (solo si se sabe lo que se hace)
+  g<l>,kp,ki,kd Ganancias en vivo. l: 1 M1 vel, 2 M2 pos, 3 M3 vel,
+                4 M1 fase, 5 M3 fase.
+  f<m>,a,b      Feedforward en vivo (a = 0 lo quita).
+  G             Guarda ganancias y feedforward en la flash (en reposo).
+  D             Borra lo guardado y vuelve a los valores del codigo.
+  i<m>[,t,d1..] Identificacion por escalones de duty.
+  j<m>[,T,dmax] Identificacion por rampa lenta (no en M2).
+
+---------------------------------------------------------------------
+MENSAJES FRECUENTES Y QUE HACER
+---------------------------------------------------------------------
+  "no se alineo en 20 s"        -> x, alinear (a ... a), h, repetir.
+  "suelte el boton"             -> el hongo sigue presionado; soltarlo y k.
+  "M2 empujando sin moverse" /
+  "M2 saturado sin avanzar"     -> carro trabado o en el tope: retraerlo a
+                                   mano, h, repetir con V60.
+  "M3 trabado" / "M1 trabado"   -> revisar fuente de 12 V y conectores.
+  Llave y disco en sentido contrario -> revisar signos (z1 / y1), alinear.
+
+VALORES QUE FUNCIONARON EN LA PLACA (5 dic 2026)
+  Seguro:    ma, w-50,  V60,  e   -> insercion completa, 6-7 grados rms.
+  Rapido:    ma, w-160, V60,  e   -> insercion completa, 6,8 grados rms.
+  Maximo:    ma, w-220, V160, B600, e -> 4 de 4 completas.
+  Robustez:  mb, w-50, s y durante la prueba P120,300.

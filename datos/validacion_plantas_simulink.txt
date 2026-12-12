@@ -1,0 +1,3 @@
+M1 llave: error diagrama de bloques vs medicion (tramo encendido) = 3.8 %
+M2 avance: error diagrama de bloques vs medicion (tramo encendido) = 6.7 %
+M3 disco: error diagrama de bloques vs medicion (tramo encendido) = 24.3 %

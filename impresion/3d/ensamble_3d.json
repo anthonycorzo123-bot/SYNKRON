@@ -1,0 +1,39 @@
+{
+  "descripcion": "Modelo virtual del mecanismo llave-disco para el gemelo digital. STL binarios en mm y en coordenadas del ensamble (X a la derecha, Y hacia arriba con la cara de arriba de la tabla en Y=0, Z a lo largo del eje de la llave, con el disco hacia -Z). Todos están en la pose cero. Un archivo por grupo de movimiento y color. El color va en 'hex'.",
+  "alineacion": "En el modelo virtual se quitó el desfase de 1,1 mm en X que tiene el ensamble real para compensar una desviación del montaje. El lado del rotor (BASE_MOTOR_DISCO_2, disco, piñón M3, motor M3, sostenes y tapas grandes, rodamientos del disco y su tornillería) se movió -1,1 mm en X. El eje del disco queda exactamente sobre el eje de la llave, en X = -29,26 y Y = 31,40.",
+  "pose_cero": {
+    "x2_mm": 0.0,
+    "llave_deg": 0.0,
+    "disco_deg": 0.0,
+    "pinon_m3_deg": 0.0,
+    "engrane_m2_deg": 0.0,
+    "nota": "x2 = 0: carro retraído contra el tope. La punta de la llave queda 11.42 mm antes de la cara del disco. La llave a 0 grados está paralela a la ranura del disco; el ancho de la hoja va a lo largo de X."
+  },
+  "movimientos": {
+    "fijo":       {"tipo": "fijo"},
+    "disco":      {"tipo": "giro", "variable": "theta_disco", "punto_eje_mm": [-29.26, 31.40, -144.26], "direccion": [0, 0, 1], "motor": "M3", "relacion": "theta_disco = -(12/25) * theta_pinon_m3"},
+    "pinon_m3":   {"tipo": "giro", "variable": "theta_pinon_m3", "punto_eje_mm": [-64.971, 54.442, -161.755], "direccion": [0, 0, 1], "motor": "M3"},
+    "carro":      {"tipo": "traslacion", "variable": "x2", "direccion_hacia_disco": [0, 0, -1], "carrera_mm": [0.0, 49.34], "nota": "desplazamiento = x2 * (0, 0, -1)"},
+    "llave":      {"tipo": "traslacion + giro", "variable": "theta_llave y x2", "punto_eje_mm_en_x2_0": [-29.26, 31.40, -49.03], "direccion": [0, 0, 1], "motor": "M1", "nota": "primero se gira theta_llave alrededor del eje y luego se traslada x2 * (0, 0, -1)"},
+    "engrane_m2": {"tipo": "giro", "variable": "theta_m2", "punto_eje_mm": [-80.27, 28.40, -34.255], "direccion": [0, 1, 0], "motor": "M2", "relacion": "x2 = 24.0 mm/rad * theta_m2 (el engrane tiene 24 dientes de módulo 2; un giro positivo hace avanzar el carro hacia el disco)"}
+  },
+  "sentido_positivo": "Regla de la mano derecha alrededor de 'direccion'. Mirando el disco de frente desde el lado de la llave (de +Z hacia -Z), un giro positivo de disco, llave o piñón M3 es antihorario.",
+  "archivos": [
+    {"archivo": "fijo_tabla.stl",        "movimiento": "fijo",       "hex": "#B08A5A", "piezas": "tabla virtual de 175 x 345 x 6 mm (X -130 a 45, Z -215 a 130, Y -6 a 0)"},
+    {"archivo": "fijo_estructura.stl",   "movimiento": "fijo",       "hex": "#1C1C1C", "piezas": "bases (base-BASE, BASE_RODAMIENTOS_UNIDA_3, SOPORTE_MOTOR_ENGRANE, BASE_MOTOR_DISCO_2), separadores de rodamientos (8 pequeños y 3 grandes) y 3 tapas"},
+    {"archivo": "fijo_tornilleria.stl",  "movimiento": "fijo",       "hex": "#8C8C8C", "piezas": "tornillos M4, de tabla y del motor M3, tuercas y arandelas (recortados al ras de las tuercas o de la tabla)"},
+    {"archivo": "fijo_rodamientos.stl",  "movimiento": "fijo",       "hex": "#C8C8C8", "piezas": "8 rodillos de la cremallera, 3 rodamientos del disco y el rodamiento INT10 (giran en su sitio; se dibujan fijos)"},
+    {"archivo": "fijo_motores.stl",      "movimiento": "fijo",       "hex": "#9AA0A6", "piezas": "cuerpo del motor M3 y motorreductor JGB37 (M2) con su encoder, sin el eje de salida"},
+    {"archivo": "disco.stl",             "movimiento": "disco",      "hex": "#1F7A8C", "piezas": "disco o rotor (con el engrane de 25 dientes)"},
+    {"archivo": "pinon_m3.stl",          "movimiento": "pinon_m3",   "hex": "#6B4226", "piezas": "ACOMPANANTE_DISCO (piñón de 12 dientes)"},
+    {"archivo": "pinon_m3_eje.stl",      "movimiento": "pinon_m3",   "hex": "#9AA0A6", "piezas": "piñón metálico del eje del motor M3"},
+    {"archivo": "carro.stl",             "movimiento": "carro",      "hex": "#6B4226", "piezas": "cremallera y AGARRE_CREMALLERA (soporte del motor M1)"},
+    {"archivo": "carro_motor.stl",       "movimiento": "carro",      "hex": "#9AA0A6", "piezas": "cuerpo del motor M1"},
+    {"archivo": "carro_tornilleria.stl", "movimiento": "carro",      "hex": "#8C8C8C", "piezas": "6 tornillos del motor M1 y 2 tornillos M3x6"},
+    {"archivo": "llave.stl",             "movimiento": "llave",      "hex": "#D4AF37", "piezas": "LLAVE_2 (dos hojas). Es la que está en el ensamble."},
+    {"archivo": "llave_v10.stl",         "movimiento": "llave",      "hex": "#D4AF37", "piezas": "Llave v10, la anterior, de una sola punta. Es la alternativa a llave.stl; se carga una o la otra."},
+    {"archivo": "llave_eje.stl",         "movimiento": "llave",      "hex": "#9AA0A6", "piezas": "piñón metálico del eje del motor M1"},
+    {"archivo": "engrane_m2.stl",        "movimiento": "engrane_m2", "hex": "#6B4226", "piezas": "ENGRANE (24 dientes)"},
+    {"archivo": "engrane_m2_eje.stl",    "movimiento": "engrane_m2", "hex": "#9AA0A6", "piezas": "eje de salida del JGB37"}
+  ]
+}

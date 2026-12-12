@@ -1,0 +1,20 @@
+Identificacion M3 disco - TB6612 a 12 V, PWM 20 kHz, rampa de salida 50 ms - 2026-12-04
+Datos: ident_M3_escalones_20261204.csv (i3,1.5,0,100,200,255,0,-100,-200,-255,0) e ident_M3_rampa_20261204.csv (j3,20,255)
+Velocidades en rad/s del eje del motor (disco = -0.48 x motor). Encoder 44.2 c/v (n3), relacion 0.481 (5 vueltas de disco).
+
+Escalones (ajuste 1er orden con retardo; theta incluye la rampa de 50 ms y la ventana de 20 ms):
+ u 0->100      K 0.661  tau 0.113  theta 0.047   (incluye zona muerta)
+ u 100->200    K 0.985  tau 0.142  theta 0.034
+ u 200->255    K 0.838  tau 0.176  theta 0.037
+ u 0->-100     K 0.414  tau 0.020  theta 0.054   (incluye zona muerta)
+ u -100->-200  K 0.950  tau 0.172  theta 0.019
+ u -200->-255  K 0.891  tau 0.219  theta 0.031
+ frenado a u=0 (freno corto del TB6612): tau 0.06-0.07 s
+Regimen: +100 66.3 | +200 162.5 | +255 210.4 | -100 -40.5 | -200 -136.8 | -255 -185.2 rad/s
+
+Curva estatica (rampa):
+ +: w = 0.970 u - 32.2  -> FF a 247, b 32.2, zona muerta 33
+ -: w = 0.924 u - 41.7  -> FF a 236, b 41.7, zona muerta 45
+ Promedio para el firmware: FF ~ 242*D - 37 (antes 167*D - 52)
+Velocidad maxima en lazo abierto: +210 / -185..-194 rad/s motor (disco ~101 / ~90 rad/s)
+Nota: al inicio M3 no giraba con duty 100 (probable mala conexion en J9/U2); se arreglo sola. Revisar.

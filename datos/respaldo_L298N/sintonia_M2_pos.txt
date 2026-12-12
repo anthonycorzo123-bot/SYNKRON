@@ -1,0 +1,17 @@
+M2 avance - posicion (con carro)
+Ziegler-Nichols: Kcr = 19.49, wcr = 2.59 rad/s, Pcr = 2.426 s
+Astrom-Hagglund: d = 150, a = 0.0714, Pcr = 0.1 s, Kcr = 4d/(pi a) = 2675
+Lugar de las raices: zeta = 0.690, K(P) = 0.01601, polo dominante -0.05125+0.05376i, s_d = -0.1025+0.1075i, a(PID) = 0.0513
+  modelo: planta completa con Pade(1). PI: PI ideal: cero en |sigma|/10, K por magnitud en el polo dominante (s_d no alcanzable)
+Ziegler-Nichols          P    Kp=    9.743 Ki=        0 Kd=        0  F=    517.3  OS=  0.0%  Ts=1.500  ess=  0.625  sat=  0%
+Ziegler-Nichols          PI   Kp=    8.769 Ki=    4.338 Kd=        0  F=    517.3  OS=  0.0%  Ts=1.500  ess=  0.625  sat=  0%
+Ziegler-Nichols          PD   Kp=    11.69 Ki=        0 Kd=    3.545  F=    517.3  OS=  0.0%  Ts=1.500  ess=  0.625  sat=  0%
+Ziegler-Nichols          PID  Kp=    11.69 Ki=    9.641 Kd=    3.545  F=    517.3  OS=  0.0%  Ts=1.500  ess=  0.625  sat=  0%
+Astrom-Hagglund (rele)   P    Kp=     1337 Ki=        0 Kd=        0  F=     1586  OS= 45.5%  Ts=0.290  ess=  0.125  sat= 15%
+Astrom-Hagglund (rele)   PI   Kp=     1204 Ki=1.444e+04 Kd=        0  F=     2293  OS= 45.5%  Ts=1.490  ess=  0.135  sat= 15%
+Astrom-Hagglund (rele)   PD   Kp=     1605 Ki=        0 Kd=    20.06  F=    275.1  OS= 21.2%  Ts=0.140  ess=  0.125  sat= 11%
+Astrom-Hagglund (rele)   PID  Kp=     1605 Ki= 3.21e+04 Kd=    20.06  F=     2803  OS= 45.5%  Ts=1.450  ess=  0.163  sat= 43%
+Lugar de las raices      P    Kp=  0.01601 Ki=        0 Kd=        0  F=    517.3  OS=  0.0%  Ts=1.500  ess=  0.625  sat=  0%
+Lugar de las raices      PI   Kp=  0.01679 Ki=8.602e-05 Kd=        0  F=    517.3  OS=  0.0%  Ts=1.500  ess=  0.625  sat=  0%
+Lugar de las raices      PD   Kp=  0.06394 Ki=        0 Kd=   0.2972  F=    517.3  OS=  0.0%  Ts=1.500  ess=  0.625  sat=  0%
+Lugar de las raices      PID  Kp=      0.1 Ki= 0.003885 Kd=   0.4733  F=    517.3  OS=  0.0%  Ts=1.500  ess=  0.625  sat=  0%

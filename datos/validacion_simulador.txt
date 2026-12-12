@@ -1,0 +1,3 @@
+M1 llave: Kp=1.74 Ki=7.30  error simulacion vs medicion = 13.4 %
+M2 avance: Kp=0.90 Ki=2.00  error simulacion vs medicion = 13.2 %
+M3 disco: Kp=2.20 Ki=19.50  error simulacion vs medicion = 16.0 %

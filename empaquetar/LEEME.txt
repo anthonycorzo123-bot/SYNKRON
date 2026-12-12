@@ -1,0 +1,19 @@
+HMI SINCRONIZACION LLAVE-DISCO
+==============================
+
+Instalacion
+- Ejecutar Instalador_HMI_Sincronizacion.exe. No requiere administrador ni Python.
+- Queda en el menu Inicio y (opcional) en el escritorio.
+
+Conexion con la ESP32
+- La placa usa el chip USB CH340. Windows 10/11 suele instalar el driver solo
+  al conectarla. Si no aparece un puerto COM en el Administrador de dispositivos,
+  instalar el driver CH341SER desde la pagina oficial de WCH (wch-ic.com).
+- En la HMI: elegir el puerto COM, conectar (921600 baudios) y rearmar con k.
+- Sin placa se puede usar el modo Simulador.
+
+Datos
+- Telemetria, pruebas y resultados se guardan en Documentos\HMI_Sincronizacion.
+
+Desinstalar
+- Menu Inicio > HMI Sincronizacion > Desinstalar, o desde Configuracion > Aplicaciones.

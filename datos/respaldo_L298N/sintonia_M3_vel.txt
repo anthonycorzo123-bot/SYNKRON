@@ -1,0 +1,16 @@
+M3 disco - velocidad
+Ziegler-Nichols: Kcr = 14.37, wcr = 108 rad/s, Pcr = 0.05815 s
+Astrom-Hagglund: d = 40, a = 14.28, Pcr = 0.0685 s, Kcr = 4d/(pi a) = 3.567
+Lugar de las raices: zeta = 0.690, K(P) = 4.621, polo dominante -52.4+54.99i, s_d = -104.8+110i, a(PID) = 4.44
+Ziegler-Nichols          P    Kp=    7.186 Ki=        0 Kd=        0  F=    19.75  OS= 13.7%  Ts=0.110  ess=   2.47  sat= 16%
+Ziegler-Nichols          PI   Kp=    6.467 Ki=    133.5 Kd=        0  F=    930.5  OS= 63.1%  Ts=0.110  ess=   1.03  sat= 24%
+Ziegler-Nichols          PD   Kp=    8.623 Ki=        0 Kd=  0.06268  F=    20.05  OS=  7.2%  Ts=0.110  ess=   1.29  sat= 34%
+Ziegler-Nichols          PID  Kp=    8.623 Ki=    296.6 Kd=  0.06268  F=     75.7  OS= 29.7%  Ts=0.110  ess=   2.88  sat= 43%
+Astrom-Hagglund (rele)   P    Kp=    1.783 Ki=        0 Kd=        0  F=    149.4  OS= 12.8%  Ts=0.110  ess=   7.49  sat=  8%
+Astrom-Hagglund (rele)   PI   Kp=    1.605 Ki=    28.12 Kd=        0  F=    438.2  OS= 29.1%  Ts=0.110  ess=   0.63  sat=  8%
+Astrom-Hagglund (rele)   PD   Kp=     2.14 Ki=        0 Kd=  0.01832  F=    74.66  OS= 11.4%  Ts=0.110  ess=   6.51  sat=  7%
+Astrom-Hagglund (rele)   PID  Kp=     2.14 Ki=    62.48 Kd=  0.01832  F=     1073  OS= 43.4%  Ts=0.130  ess=   1.08  sat=  8%
+Lugar de las raices      P    Kp=    4.621 Ki=        0 Kd=        0  F=    24.88  OS= 14.4%  Ts=0.110  ess=      4  sat= 23%
+Lugar de las raices      PI   Kp=    4.846 Ki=    25.39 Kd=        0  F=    214.8  OS= 26.7%  Ts=0.110  ess=    1.1  sat=  9%
+Lugar de las raices      PD   Kp=    11.06 Ki=        0 Kd=  0.05918  F=    19.14  OS= 17.9%  Ts=0.110  ess=   1.17  sat= 36%
+Lugar de las raices      PID  Kp=    11.51 Ki=    49.85 Kd=  0.06134  F=    25.46  OS= 22.3%  Ts=0.110  ess=   2.68  sat= 37%

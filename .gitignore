@@ -1,0 +1,43 @@
+# Compilación del firmware (arduino-cli)
+firmware/build*/
+firmware/**/build/
+firmware/*.log
+
+# Empaquetado de la HMI (PyInstaller / Inno Setup): el .exe y el .zip van como Release
+empaquetar/build/
+empaquetar/dist/
+empaquetar/salida/
+empaquetar/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# MATLAB / Simulink
+slprj/
+*.slxc
+*.autosave
+*.asv
+*.mex*
+
+# Telemetría generada por la HMI en modo Simulador
+datos/hmi/telemetria_*_sim.csv
+
+# KiCad: respaldos, historial local y archivos de usuario
+*.kicad_prl
+*-backups/
+.history/
+.mcp-backups/
+fp-info-cache
+*.dsn
+*.ses
+
+# Fusion 360
+*.f3d.bak
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

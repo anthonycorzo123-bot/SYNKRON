@@ -1,0 +1,6 @@
+M1 llave (DRV8833): W(s)/U(s) = 0.0001945 / (2.709e-09 s^2 + 2.71e-05 s + 0.0001142) * exp(-0.015 s)
+   ganancia 1.703 (rad/s)/duty, tau 0.237 s, polos [-9998 -4.217]
+M2 avance (L298N): W(s)/U(s) = 0.0004464 / (1.672e-08 s^2 + 5.98e-05 s + 0.0001329) * exp(-0.015 s)
+   ganancia 3.359 (rad/s)/duty, tau 0.450 s, polos [-3573 -2.224]
+M3 disco (L298N): W(s)/U(s) = 0.0003393 / (1.333e-08 s^2 + 4.507e-05 s + 0.0003988) * exp(-0.015 s)
+   ganancia 0.851 (rad/s)/duty, tau 0.113 s, polos [-3373 -8.871]
